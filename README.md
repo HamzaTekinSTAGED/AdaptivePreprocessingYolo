@@ -1,4 +1,7 @@
 # Adaptive Preprocessing YOLO
+These project is created for Digital Image Processing Project and to make a baseline model for The TEKNOFEST Unmanned Aerial Vehicle (UAV) competition. 
+you can download raw dataset from here : https://universe.roboflow.com/hamzas-workspace-6ugte/dataset-rectangle-square-final-mpz3b
+then use the pyhton files under scripts folder to create other datasets.
 
 This project evaluates whether fixed and adaptive image preprocessing improves
 YOLOv8 object detection under visual degradations such as blur, noise, low
