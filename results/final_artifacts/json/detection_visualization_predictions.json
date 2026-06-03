@@ -1,0 +1,900 @@
+{
+  "sample_image": "Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+  "sample_image_path": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\data\\raw\\test\\images\\Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+  "image_width": 640,
+  "image_height": 480,
+  "best_fixed_dataset": "denoise",
+  "ground_truth": [
+    {
+      "class_id": 0,
+      "class_name": "blue_circle",
+      "confidence": null,
+      "xyxy": [
+        391.99999999999994,
+        151.000000008,
+        431.0,
+        192.000000024
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "green_circle",
+      "confidence": null,
+      "xyxy": [
+        350.0,
+        162.999999984,
+        390.99999999999994,
+        204.99999998400003
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "green_square",
+      "confidence": null,
+      "xyxy": [
+        352.5,
+        102.49999999199999,
+        411.25,
+        161.249999976
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "reference_point",
+      "confidence": null,
+      "xyxy": [
+        392.0,
+        82.999999992,
+        423.0,
+        112.000000008
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "blue_square",
+      "confidence": null,
+      "xyxy": [
+        282.5,
+        242.50000000800003,
+        330.0,
+        289.99999999199997
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "blue_circle",
+      "confidence": null,
+      "xyxy": [
+        302.0,
+        200.999999976,
+        343.0,
+        241.999999992
+      ]
+    },
+    {
+      "class_id": 6,
+      "class_name": "red_circle",
+      "confidence": null,
+      "xyxy": [
+        196.0,
+        130.000000008,
+        236.0,
+        171.000000024
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "reference_point",
+      "confidence": null,
+      "xyxy": [
+        393.56,
+        282.645000024,
+        420.03999999999996,
+        311.335000008
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "reference_point",
+      "confidence": null,
+      "xyxy": [
+        184.665,
+        272.870000016,
+        215.51500000000001,
+        302.450000016
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "reference_point",
+      "confidence": null,
+      "xyxy": [
+        198.0,
+        76.549999992,
+        227.08,
+        104.669999976
+      ]
+    },
+    {
+      "class_id": 8,
+      "class_name": "red_square",
+      "confidence": null,
+      "xyxy": [
+        291.874999968,
+        123.750000024,
+        338.749999968,
+        171.25000000800003
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "green_square",
+      "confidence": null,
+      "xyxy": [
+        227.5,
+        87.500000016,
+        280.0,
+        140.00000001599997
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "blue_square",
+      "confidence": null,
+      "xyxy": [
+        151.874999968,
+        181.250000016,
+        201.249999968,
+        233.750000016
+      ]
+    },
+    {
+      "class_id": 8,
+      "class_name": "red_square",
+      "confidence": null,
+      "xyxy": [
+        253.75,
+        180.62500000800003,
+        302.5,
+        228.750000024
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "blue_square",
+      "confidence": null,
+      "xyxy": [
+        355.0,
+        236.25,
+        407.5,
+        288.75
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "method": "Raw YOLO",
+      "dataset": "raw",
+      "model_path": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\models\\raw\\best.pt",
+      "input_image": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\data\\raw\\test\\images\\Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+      "selected_branch": "raw",
+      "detections": 15,
+      "mean_confidence": 0.9679838339487712,
+      "speed": {
+        "preprocess_ms": 2.24899995373562,
+        "inference_ms": 86.31570002762601,
+        "postprocess_ms": 23.341900028754026
+      },
+      "predictions": [
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.989940345287323,
+          "xyxy": [
+            392.1937255859375,
+            151.01222229003906,
+            431.61334228515625,
+            191.73606872558594
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9888956546783447,
+          "xyxy": [
+            351.827880859375,
+            102.32720947265625,
+            410.268798828125,
+            162.21804809570312
+          ]
+        },
+        {
+          "class_id": 3,
+          "class_name": "green_circle",
+          "confidence": 0.9887568354606628,
+          "xyxy": [
+            350.6894226074219,
+            163.24850463867188,
+            391.2536315917969,
+            205.31326293945312
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9883069396018982,
+          "xyxy": [
+            151.2620849609375,
+            181.54714965820312,
+            201.5135498046875,
+            233.7093505859375
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9813993573188782,
+          "xyxy": [
+            290.98223876953125,
+            125.02143859863281,
+            338.76153564453125,
+            172.3639678955078
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9792435765266418,
+          "xyxy": [
+            195.8690948486328,
+            75.38926696777344,
+            227.86598205566406,
+            103.89961242675781
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9779379367828369,
+          "xyxy": [
+            355.298095703125,
+            235.32989501953125,
+            407.0078125,
+            289.2027587890625
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9763367176055908,
+          "xyxy": [
+            226.33285522460938,
+            86.21957397460938,
+            279.3642272949219,
+            140.4334716796875
+          ]
+        },
+        {
+          "class_id": 6,
+          "class_name": "red_circle",
+          "confidence": 0.9678220152854919,
+          "xyxy": [
+            196.28025817871094,
+            129.53990173339844,
+            236.8701934814453,
+            171.4208526611328
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9650493860244751,
+          "xyxy": [
+            282.7869873046875,
+            241.97373962402344,
+            329.11297607421875,
+            289.851806640625
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9635106325149536,
+          "xyxy": [
+            254.93789672851562,
+            179.78956604003906,
+            301.9053649902344,
+            228.0646209716797
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9488071203231812,
+          "xyxy": [
+            302.66998291015625,
+            200.68057250976562,
+            343.4923095703125,
+            242.43966674804688
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9470545649528503,
+          "xyxy": [
+            392.1680908203125,
+            83.11399841308594,
+            423.39508056640625,
+            112.07083129882812
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9431496858596802,
+          "xyxy": [
+            390.85955810546875,
+            279.80169677734375,
+            421.32232666015625,
+            311.92694091796875
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9135467410087585,
+          "xyxy": [
+            184.387939453125,
+            272.7796630859375,
+            215.38351440429688,
+            303.77001953125
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Best Fixed (denoise)",
+      "dataset": "denoise",
+      "model_path": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\models\\denoise\\best.pt",
+      "input_image": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\data\\denoise\\test\\images\\Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+      "selected_branch": "denoise",
+      "detections": 15,
+      "mean_confidence": 0.9471759915351867,
+      "speed": {
+        "preprocess_ms": 2.536799991503358,
+        "inference_ms": 18.25609995285049,
+        "postprocess_ms": 3.0290999566204846
+      },
+      "predictions": [
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9874832630157471,
+          "xyxy": [
+            195.91802978515625,
+            75.45561218261719,
+            227.7755126953125,
+            103.99055480957031
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.97957843542099,
+          "xyxy": [
+            151.6771240234375,
+            181.41802978515625,
+            201.2822265625,
+            233.97003173828125
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9792503118515015,
+          "xyxy": [
+            282.1288146972656,
+            241.59136962890625,
+            329.6295471191406,
+            289.70941162109375
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9738556146621704,
+          "xyxy": [
+            291.2905578613281,
+            125.45210266113281,
+            338.9376525878906,
+            172.1147003173828
+          ]
+        },
+        {
+          "class_id": 3,
+          "class_name": "green_circle",
+          "confidence": 0.969792902469635,
+          "xyxy": [
+            350.70721435546875,
+            163.53692626953125,
+            391.18914794921875,
+            205.54214477539062
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9697893261909485,
+          "xyxy": [
+            351.92486572265625,
+            102.20503234863281,
+            410.48114013671875,
+            161.23805236816406
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.968148946762085,
+          "xyxy": [
+            255.23715209960938,
+            180.02072143554688,
+            302.2550964355469,
+            227.61788940429688
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9647934436798096,
+          "xyxy": [
+            227.15716552734375,
+            86.58659362792969,
+            279.40521240234375,
+            139.85939025878906
+          ]
+        },
+        {
+          "class_id": 6,
+          "class_name": "red_circle",
+          "confidence": 0.9611775875091553,
+          "xyxy": [
+            195.9761962890625,
+            129.66278076171875,
+            236.8797607421875,
+            171.50564575195312
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9574770927429199,
+          "xyxy": [
+            392.28424072265625,
+            83.19651794433594,
+            423.18743896484375,
+            112.17283630371094
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9514307379722595,
+          "xyxy": [
+            355.21051025390625,
+            235.2383575439453,
+            407.4188232421875,
+            288.97869873046875
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9204002618789673,
+          "xyxy": [
+            302.8231201171875,
+            200.22073364257812,
+            344.0753173828125,
+            242.18307495117188
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.8990780115127563,
+          "xyxy": [
+            391.2587890625,
+            280.50006103515625,
+            420.57659912109375,
+            311.91754150390625
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.8940863609313965,
+          "xyxy": [
+            392.1091613769531,
+            150.6357421875,
+            431.7470397949219,
+            191.506591796875
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.8312975764274597,
+          "xyxy": [
+            184.56771850585938,
+            272.9732666015625,
+            214.91961669921875,
+            303.8460693359375
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Rule-Based Adaptive",
+      "dataset": "adaptive",
+      "model_path": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\models\\adaptive\\best.pt",
+      "input_image": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\data\\adaptive\\test\\images\\Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+      "selected_branch": "raw",
+      "detections": 15,
+      "mean_confidence": 0.9588243285814921,
+      "speed": {
+        "preprocess_ms": 1.2798000243492424,
+        "inference_ms": 20.689800032414496,
+        "postprocess_ms": 3.5366000374779105
+      },
+      "predictions": [
+        {
+          "class_id": 6,
+          "class_name": "red_circle",
+          "confidence": 0.9945937991142273,
+          "xyxy": [
+            196.407470703125,
+            129.6988525390625,
+            236.7430419921875,
+            171.16986083984375
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9921908974647522,
+          "xyxy": [
+            290.7116394042969,
+            124.552978515625,
+            338.8587951660156,
+            172.20980834960938
+          ]
+        },
+        {
+          "class_id": 3,
+          "class_name": "green_circle",
+          "confidence": 0.9905964136123657,
+          "xyxy": [
+            350.6092529296875,
+            163.52978515625,
+            391.52630615234375,
+            205.48223876953125
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9809804558753967,
+          "xyxy": [
+            351.5489501953125,
+            102.08001708984375,
+            410.55889892578125,
+            161.4254150390625
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9793103337287903,
+          "xyxy": [
+            255.29281616210938,
+            179.58969116210938,
+            301.0724792480469,
+            227.44387817382812
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9781692028045654,
+          "xyxy": [
+            302.5587158203125,
+            200.60818481445312,
+            343.3009033203125,
+            241.96505737304688
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9763452410697937,
+          "xyxy": [
+            391.89459228515625,
+            151.42105102539062,
+            431.316650390625,
+            191.4432373046875
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.9656466245651245,
+          "xyxy": [
+            227.116943359375,
+            86.49554443359375,
+            279.9371643066406,
+            139.81747436523438
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9609339237213135,
+          "xyxy": [
+            151.54888916015625,
+            181.48263549804688,
+            201.26815795898438,
+            233.55392456054688
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9599625468254089,
+          "xyxy": [
+            196.1572265625,
+            75.45216369628906,
+            227.88653564453125,
+            103.52339172363281
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9586988091468811,
+          "xyxy": [
+            355.2871398925781,
+            235.10598754882812,
+            406.9761657714844,
+            289.3896789550781
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9457618594169617,
+          "xyxy": [
+            282.39111328125,
+            241.60910034179688,
+            329.24578857421875,
+            289.4096984863281
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9410974979400635,
+          "xyxy": [
+            392.286376953125,
+            83.3015365600586,
+            423.6097412109375,
+            111.35442352294922
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.8896772265434265,
+          "xyxy": [
+            390.97149658203125,
+            280.41522216796875,
+            421.10284423828125,
+            311.82989501953125
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.8684000968933105,
+          "xyxy": [
+            184.78961181640625,
+            272.63311767578125,
+            215.80291748046875,
+            303.51483154296875
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Learning-Based Adaptive",
+      "dataset": "adaptive_learning",
+      "model_path": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\models\\adaptive_learning\\best.pt",
+      "input_image": "C:\\flutter_egzersiz\\AdaptivePreprocessingYolo\\data\\adaptive_learning\\test\\images\\Img_57_png.rf.WNIOzMx1XtgDZyP3K8OE.png",
+      "selected_branch": "raw",
+      "detections": 15,
+      "mean_confidence": 0.966446848710378,
+      "speed": {
+        "preprocess_ms": 2.4295999901369214,
+        "inference_ms": 17.200700007379055,
+        "postprocess_ms": 2.56470002932474
+      },
+      "predictions": [
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9933538436889648,
+          "xyxy": [
+            151.40829467773438,
+            182.04281616210938,
+            201.77981567382812,
+            233.85952758789062
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9891876578330994,
+          "xyxy": [
+            392.107177734375,
+            151.04690551757812,
+            431.3197021484375,
+            191.628662109375
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.989161491394043,
+          "xyxy": [
+            351.85491943359375,
+            102.45134735107422,
+            410.67572021484375,
+            162.121337890625
+          ]
+        },
+        {
+          "class_id": 3,
+          "class_name": "green_circle",
+          "confidence": 0.9873058795928955,
+          "xyxy": [
+            350.7951965332031,
+            163.59548950195312,
+            390.9424743652344,
+            205.51632690429688
+          ]
+        },
+        {
+          "class_id": 5,
+          "class_name": "green_square",
+          "confidence": 0.986011266708374,
+          "xyxy": [
+            226.73745727539062,
+            86.52793884277344,
+            279.6002502441406,
+            140.40069580078125
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9797097444534302,
+          "xyxy": [
+            355.13330078125,
+            235.69444274902344,
+            407.27423095703125,
+            288.50830078125
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9782353639602661,
+          "xyxy": [
+            195.91741943359375,
+            75.32206726074219,
+            227.58587646484375,
+            103.79801940917969
+          ]
+        },
+        {
+          "class_id": 0,
+          "class_name": "blue_circle",
+          "confidence": 0.9758757948875427,
+          "xyxy": [
+            302.820068359375,
+            200.68052673339844,
+            343.66552734375,
+            242.2877960205078
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9652708172798157,
+          "xyxy": [
+            255.42115783691406,
+            179.546630859375,
+            301.6383056640625,
+            227.722412109375
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.960929274559021,
+          "xyxy": [
+            392.17022705078125,
+            83.05276489257812,
+            423.40093994140625,
+            112.14201354980469
+          ]
+        },
+        {
+          "class_id": 8,
+          "class_name": "red_square",
+          "confidence": 0.9602034091949463,
+          "xyxy": [
+            291.11669921875,
+            124.64016723632812,
+            338.7476806640625,
+            172.23910522460938
+          ]
+        },
+        {
+          "class_id": 2,
+          "class_name": "blue_square",
+          "confidence": 0.9570450782775879,
+          "xyxy": [
+            282.49163818359375,
+            242.6323699951172,
+            329.1895751953125,
+            289.87213134765625
+          ]
+        },
+        {
+          "class_id": 6,
+          "class_name": "red_circle",
+          "confidence": 0.9531974792480469,
+          "xyxy": [
+            196.61489868164062,
+            130.01101684570312,
+            236.75912475585938,
+            171.33837890625
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.9297165274620056,
+          "xyxy": [
+            390.7523193359375,
+            279.9375,
+            421.1531982421875,
+            312.24029541015625
+          ]
+        },
+        {
+          "class_id": 9,
+          "class_name": "reference_point",
+          "confidence": 0.8914991021156311,
+          "xyxy": [
+            184.7200927734375,
+            272.8980712890625,
+            215.27468872070312,
+            303.8172607421875
+          ]
+        }
+      ]
+    }
+  ]
+}

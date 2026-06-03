@@ -1,0 +1,5 @@
+split,image_count,annotation_count,unique_resolutions,avg_annotations_per_image,blue_circle,blue_rectangle,blue_square,green_circle,green_rectangle,green_square,red_circle,red_rectangle,red_square,reference_point
+train,240,1292,4,5.3833333333,88,77,175,84,42,77,96,50,81,522
+valid,48,262,4,5.4583333333,15,20,34,19,10,15,18,10,15,106
+test,32,169,4,5.28125,10,9,26,10,3,10,12,5,12,72
+total,320,1723,4,5.384375,113,106,235,113,55,102,126,65,108,700

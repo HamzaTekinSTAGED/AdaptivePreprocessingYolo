@@ -1,0 +1,10 @@
+item,name,value
+dataset,adaptive,320
+split_count,train,240
+split_count,valid,48
+split_count,test,32
+branch_count,raw,156
+branch_count,clahe,34
+branch_count,denoise,37
+branch_count,sharpen,64
+branch_count,gamma,29

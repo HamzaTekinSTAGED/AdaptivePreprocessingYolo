@@ -1,0 +1,69 @@
+condition,method,selected_branch,image_count
+blur,Best Fixed (denoise),denoise,32
+blur,Learning-Based Adaptive,clahe,16
+blur,Learning-Based Adaptive,denoise,2
+blur,Learning-Based Adaptive,gamma,5
+blur,Learning-Based Adaptive,raw,6
+blur,Learning-Based Adaptive,sharpen,3
+blur,Raw YOLO,raw,32
+blur,Rule-Based Adaptive,clahe,2
+blur,Rule-Based Adaptive,gamma,3
+blur,Rule-Based Adaptive,sharpen,27
+blur,YOLO + Augmentation,raw,32
+clean,Best Fixed (denoise),denoise,32
+clean,Learning-Based Adaptive,clahe,8
+clean,Learning-Based Adaptive,denoise,2
+clean,Learning-Based Adaptive,gamma,4
+clean,Learning-Based Adaptive,raw,10
+clean,Learning-Based Adaptive,sharpen,8
+clean,Raw YOLO,raw,32
+clean,Rule-Based Adaptive,clahe,2
+clean,Rule-Based Adaptive,gamma,3
+clean,Rule-Based Adaptive,raw,18
+clean,Rule-Based Adaptive,sharpen,9
+clean,YOLO + Augmentation,raw,32
+color_shift,Best Fixed (denoise),denoise,32
+color_shift,Learning-Based Adaptive,clahe,8
+color_shift,Learning-Based Adaptive,raw,12
+color_shift,Learning-Based Adaptive,sharpen,12
+color_shift,Raw YOLO,raw,32
+color_shift,Rule-Based Adaptive,clahe,2
+color_shift,Rule-Based Adaptive,gamma,3
+color_shift,Rule-Based Adaptive,raw,18
+color_shift,Rule-Based Adaptive,sharpen,9
+color_shift,YOLO + Augmentation,raw,32
+combined,Best Fixed (denoise),denoise,32
+combined,Learning-Based Adaptive,clahe,12
+combined,Learning-Based Adaptive,gamma,2
+combined,Learning-Based Adaptive,raw,18
+combined,Raw YOLO,raw,32
+combined,Rule-Based Adaptive,clahe,17
+combined,Rule-Based Adaptive,denoise,12
+combined,Rule-Based Adaptive,gamma,3
+combined,YOLO + Augmentation,raw,32
+gaussian_noise,Best Fixed (denoise),denoise,32
+gaussian_noise,Learning-Based Adaptive,clahe,5
+gaussian_noise,Learning-Based Adaptive,gamma,4
+gaussian_noise,Learning-Based Adaptive,raw,18
+gaussian_noise,Learning-Based Adaptive,sharpen,5
+gaussian_noise,Raw YOLO,raw,32
+gaussian_noise,Rule-Based Adaptive,clahe,2
+gaussian_noise,Rule-Based Adaptive,denoise,18
+gaussian_noise,Rule-Based Adaptive,gamma,3
+gaussian_noise,Rule-Based Adaptive,raw,1
+gaussian_noise,Rule-Based Adaptive,sharpen,8
+gaussian_noise,YOLO + Augmentation,raw,32
+low_contrast,Best Fixed (denoise),denoise,32
+low_contrast,Learning-Based Adaptive,clahe,22
+low_contrast,Learning-Based Adaptive,denoise,10
+low_contrast,Raw YOLO,raw,32
+low_contrast,Rule-Based Adaptive,clahe,26
+low_contrast,Rule-Based Adaptive,gamma,3
+low_contrast,Rule-Based Adaptive,raw,3
+low_contrast,YOLO + Augmentation,raw,32
+low_light,Best Fixed (denoise),denoise,32
+low_light,Learning-Based Adaptive,clahe,21
+low_light,Learning-Based Adaptive,gamma,11
+low_light,Raw YOLO,raw,32
+low_light,Rule-Based Adaptive,gamma,32
+low_light,YOLO + Augmentation,raw,32

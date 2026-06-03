@@ -1,0 +1,2 @@
+method,model,dataset,precision,recall,mAP50,mAP50-95,inference_time_ms,imgsz,batch,epochs,device,run_dir,best_pt,last_pt
+Raw YOLO,yolov8n.pt,raw,0.9926318908624976,0.9888807035804776,0.9913698630136984,0.9486927364252645,30.159197915054392,640,16,50,0,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\raw\yolov8n_raw_e50,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\raw\best.pt,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\raw\last.pt

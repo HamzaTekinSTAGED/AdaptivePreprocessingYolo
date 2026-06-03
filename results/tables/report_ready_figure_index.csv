@@ -1,0 +1,9 @@
+figure,caption,root_path,report_ready_path
+Fig. 1,Proposed pipeline,results/figures/report_fig_1_proposed_pipeline.png,results/report_ready/figures/fig_1_proposed_pipeline.png
+Fig. 2,Dataset samples,results/figures/report_fig_2_dataset_samples.png,results/report_ready/figures/fig_2_dataset_samples.png
+Fig. 3,Preprocessing comparison,results/figures/report_fig_3_preprocessing_comparison.png,results/report_ready/figures/fig_3_preprocessing_comparison.png
+Fig. 4,Class distribution,results/figures/report_fig_4_class_distribution.png,results/report_ready/figures/fig_4_class_distribution.png
+Fig. 5,mAP comparison,results/figures/report_fig_5_map_comparison.png,results/report_ready/figures/fig_5_map_comparison.png
+Fig. 6,Robustness under degradation,results/figures/report_fig_6_robustness_under_degradation.png,results/report_ready/figures/fig_6_robustness_under_degradation.png
+Fig. 7,Qualitative detection results,results/figures/report_fig_7_qualitative_detection_results.png,results/report_ready/figures/fig_7_qualitative_detection_results.png
+Fig. 8,Error analysis examples,results/figures/report_fig_8_error_analysis_examples.png,results/report_ready/figures/fig_8_error_analysis_examples.png

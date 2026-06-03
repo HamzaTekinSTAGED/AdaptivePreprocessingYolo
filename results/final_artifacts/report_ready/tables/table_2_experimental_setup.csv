@@ -1,0 +1,15 @@
+section,parameter,value,source
+dataset,total_images,320,results/tables/dataset_statistics.csv
+dataset,train_images,240,data/raw/train/images
+dataset,valid_images,48,data/raw/valid/images
+dataset,test_images,32,data/raw/test/images
+dataset,classes,10,data/raw/data.yaml
+training,detector,YOLOv8n,scripts/train.py
+training,image_size,640,scripts/train.py
+training,batch_size,16,scripts/train.py
+training,epochs,50,scripts/train.py
+training,seed,42,scripts/train.py
+inference,confidence_threshold,0.25,scripts/*stage*.py
+error_analysis,iou_threshold,0.50,scripts/error_analysis_stage17.py
+methods,compared_methods,"raw, clahe, denoise, sharpen, gamma, augmentation, rule adaptive, learning adaptive",results/csv/main_detection_results.csv
+robustness,conditions,"clean, gaussian_noise, blur, low_contrast, low_light, color_shift, combined",results/csv/robustness_results.csv

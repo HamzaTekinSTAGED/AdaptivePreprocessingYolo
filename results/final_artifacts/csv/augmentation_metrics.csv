@@ -1,0 +1,2 @@
+method,model,dataset,precision,recall,mAP50,mAP50-95,inference_time_ms,imgsz,batch,epochs,device,run_dir,best_pt,last_pt
+YOLO + Augmentation,yolov8n.pt,augmentation,0.9818768485968195,0.9762750902437656,0.9903520837652913,0.8830163577403342,20.34892916708486,640,16,50,0,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\augmentation\yolov8n_augmentation_e50,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\augmentation\best.pt,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\augmentation\last.pt

@@ -1,0 +1,14 @@
+category,artifact_count,total_size_bytes
+controller_model,1,3078
+csv,36,1533954
+documentation,1,7162
+figure,47,18825201
+json,5,128970
+notebook,1,38532
+plan,1,10173
+report_ready,17,6994949
+sample,1,2711699
+script,17,277470
+table,14,55503
+trained_weight,16,100050592
+all,157,130637283

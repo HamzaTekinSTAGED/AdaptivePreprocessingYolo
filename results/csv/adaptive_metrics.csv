@@ -1,0 +1,2 @@
+method,model,dataset,precision,recall,mAP50,mAP50-95,inference_time_ms,imgsz,batch,epochs,device,run_dir,best_pt,last_pt
+YOLO + Rule-Based Adaptive,yolov8n.pt,adaptive,0.9862591866355347,0.9777489866074772,0.9935714285714283,0.9508415991409643,17.55736874959742,640,16,50,0,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive\yolov8n_adaptive_rule_e50,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive\best.pt,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive\last.pt

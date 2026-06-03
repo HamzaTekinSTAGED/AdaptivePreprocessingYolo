@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Adaptive Image Preprocessing for Robust YOLOv8 Object Detection</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 27pt 44.65pt 72pt 44.65pt;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      color: #000;
+      background: #fff;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.15;
+    }
+
+    body {
+      counter-reset: section subsection figure table;
+    }
+
+    .paper {
+      width: 100%;
+    }
+
+    .title {
+      margin: 5pt 0 8pt;
+      text-align: center;
+      font-size: 24pt;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .author {
+      margin: 0 0 10pt;
+      text-align: center;
+      font-size: 11pt;
+      line-height: 1.18;
+      text-indent: 0;
+    }
+
+    .author .name {
+      display: block;
+    }
+
+    .abstract,
+    .keywords {
+      margin: 0 0 6pt;
+      text-align: justify;
+      font-size: 9pt;
+      line-height: 1.13;
+    }
+
+    .abstract {
+      text-indent: 13.6pt;
+    }
+
+    .keywords {
+      text-indent: 13.7pt;
+      font-style: italic;
+    }
+
+    .label {
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    main {
+      columns: 2;
+      column-gap: 36pt;
+      column-fill: auto;
+    }
+
+    main h1,
+    main h2 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    main h1 {
+      counter-increment: section;
+      counter-reset: subsection;
+      margin: 8pt 0 4pt;
+      text-align: center;
+      font-size: 10pt;
+      font-weight: 400;
+      line-height: 1.1;
+      font-variant: small-caps;
+      text-transform: uppercase;
+    }
+
+    main h1::before {
+      content: counter(section, upper-roman) ". ";
+    }
+
+    main h2 {
+      counter-increment: subsection;
+      margin: 6pt 0 3pt;
+      font-size: 10pt;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+    }
+
+    main h2::before {
+      content: counter(subsection, upper-alpha) ". ";
+      font-style: italic;
+    }
+
+    p {
+      margin: 0 0 6pt;
+      text-align: justify;
+      text-indent: 14.4pt;
+    }
+
+    p.noindent {
+      text-indent: 0;
+    }
+
+    figure {
+      margin: 4pt 0 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure.wide {
+      column-span: all;
+      margin: 7pt 0 9pt;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 178pt;
+      object-fit: contain;
+    }
+
+    figure.wide img {
+      max-height: 205pt;
+    }
+
+    figcaption {
+      margin-top: 3pt;
+      text-align: justify;
+      font-size: 8pt;
+      line-height: 1.1;
+    }
+
+    figcaption::before {
+      counter-increment: figure;
+      content: "Fig. " counter(figure) ". ";
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      margin: 2pt 0 7pt;
+      border-collapse: collapse;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      font-size: 7.8pt;
+      line-height: 1.08;
+    }
+
+    caption {
+      caption-side: top;
+      margin: 0 0 3pt;
+      text-align: center;
+      font-size: 8pt;
+      line-height: 1.1;
+      font-variant: small-caps;
+      text-transform: uppercase;
+    }
+
+    caption::before {
+      counter-increment: table;
+      content: "TABLE " counter(table, upper-roman) "\A";
+      white-space: pre;
+    }
+
+    th,
+    td {
+      border: 0.5pt solid #666;
+      padding: 2pt 3pt;
+      vertical-align: middle;
+    }
+
+    th {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    td {
+      text-align: left;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    td.center,
+    th.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tight td,
+    .tight th {
+      padding: 1.6pt 2.2pt;
+    }
+
+    .mini {
+      font-size: 7.3pt;
+      line-height: 1.05;
+    }
+
+    .mini td,
+    .mini th {
+      padding: 1.3pt 1.8pt;
+    }
+
+    figure.compact img {
+      max-height: 145pt;
+    }
+
+    figure.medium img {
+      max-height: 165pt;
+    }
+
+    figure.wide.compact img {
+      max-height: 170pt;
+    }
+
+    .placeholder {
+      text-align: center;
+      text-indent: 0;
+      letter-spacing: 0;
+    }
+
+    .references p {
+      margin: 0 0 2.5pt;
+      text-align: left;
+      text-indent: 0;
+      font-size: 8pt;
+      line-height: 1.08;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9pt;
+    }
+
+    @media screen {
+      body {
+        background: #e8e8e8;
+      }
+
+      .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 16px auto;
+        padding: 27pt 44.65pt 72pt;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="paper">
+    <header>
+      <h1 class="title">Adaptive Image Preprocessing for Robust YOLOv8 Object Detection under Visual Degradations</h1>
+      <p class="author">
+        <span class="name">Hamza Tekin</span>
+        <span>2211051038</span><br>
+        <span>Abdullah Gul University</span><br>
+        <span>Hamza.tekin@agu.edu.tr</span>
+      </p>
+    </header>
+
+    <main>
+      <p class="abstract"><span class="label">Abstract--</span>This study investigates whether fixed and adaptive image preprocessing improves YOLOv8 object detection under visual degradations such as blur, noise, low contrast, low light, color shift, and combined corruption. A fully local experimental pipeline is implemented for dataset inspection, image condition analysis, preprocessing branch generation, YOLOv8n training, adaptive routing, robustness testing, error analysis, PSNR/SSIM analysis, runtime measurement, and report-ready output generation. The prepared YOLO-format dataset contains 320 images, 1,723 annotations, and 10 classes, split into 240 training images, 48 validation images, and 32 test images. Eight methods are compared with the same detector configuration: raw YOLO, four fixed preprocessing branches, a strong augmentation baseline, rule-based adaptive preprocessing, and learning-based adaptive preprocessing. The best validation mAP50-95 is achieved by the rule-based adaptive method at 0.9508, closely followed by fixed denoising at 0.9506 and raw YOLO at 0.9487. Robustness testing shows that fixed denoising has the highest mean mAP50-95 across degradation conditions, while color shift remains the most difficult condition. Runtime analysis shows that raw YOLO and the augmentation baseline satisfy the 30 FPS target, whereas the current adaptive preprocessing pipelines do not. Overall, adaptive preprocessing is promising for robustness-oriented detection, but practical deployment requires faster preprocessing and more reliable controller routing.</p>
+      <p class="keywords"><span class="label">Keywords--</span>adaptive preprocessing, YOLOv8, object detection, image enhancement, robustness testing, CLAHE, denoising, gamma correction, runtime analysis</p>
+
+      <h1>Introduction</h1>
+      <p>Object detection systems are often expected to operate under visual conditions that differ from the conditions seen during training. Images may be captured with blur, sensor noise, low contrast, low light, color shift, or combinations of these degradations. These factors can reduce the separability of object boundaries, change local texture statistics, and make small objects harder to localize. Although YOLOv8 is designed for efficient and accurate object detection, its predictions still depend on the quality and distribution of the input image.</p>
+      <p>A common way to reduce visual degradation before detection is to apply an image preprocessing method such as contrast-limited adaptive histogram equalization (CLAHE), denoising, sharpening, or gamma correction. This strategy is simple, but it is also image-condition blind. A single fixed transform assumes that all images need the same correction. In practice, one image may benefit from contrast enhancement, another may need denoising, and a clean image may be best left unchanged. Therefore, a preprocessing operation can improve some samples while adding unnecessary distortion or artifacts to others.</p>
+      <p>This project investigates adaptive preprocessing as a detection-oriented alternative to fixed preprocessing. Instead of applying the same transform to every image, the proposed pipeline first measures image condition features and then selects a preprocessing branch before YOLOv8 detection. The measured features include brightness, contrast, blur, noise estimate, saturation, sharpness, and annotation count. These features are used in two adaptive strategies: a transparent rule-based controller and a lightweight learned controller. The rule-based controller applies explicit thresholds to select a branch, while the learning-based controller predicts a branch from the measured features.</p>
+      <p>The central research question is whether image-specific preprocessing improves object detection performance and robustness more effectively than raw detection, fixed preprocessing, or strong training-time augmentation. This question is important because image enhancement should not be evaluated only by visual appearance. A transformed image is useful for this task only if it improves downstream detection metrics or robustness without creating unacceptable runtime cost.</p>
+      <p>To answer this question, the project implements a fully local and reproducible YOLOv8n experimental pipeline. The prepared YOLO-format dataset contains 320 images, 1,723 annotations, and 10 object classes. The experiments compare eight methods: raw YOLO, YOLO with CLAHE, YOLO with denoising, YOLO with sharpening, YOLO with gamma correction, YOLO with strong augmentation, YOLO with rule-based adaptive preprocessing, and YOLO with learning-based adaptive preprocessing. All methods are evaluated using validation precision, recall, mAP50, mAP50-95, controlled degradation robustness, local inference behavior, error analysis, PSNR/SSIM analysis, and runtime measurements.</p>
+      <p>The main contribution of this study is an end-to-end comparison of fixed and adaptive preprocessing for YOLOv8 object detection under visual degradation. The project contributes a local experimental workflow, a set of preprocessing branches, a rule-based adaptive controller, a learning-based adaptive controller, and a report-ready evaluation package. The results show that adaptive preprocessing can slightly improve or match detection performance, but they also show that runtime overhead is a critical limitation. Thus, the study treats adaptive preprocessing as both an accuracy problem and a deployment feasibility problem.</p>
+
+      <h1>Literature Review</h1>
+      <p>Object detection has shifted from traditional feature-based pipelines to deep learning models that directly learn object localization and classification from image data. The YOLO family is one of the most influential examples of this shift because it formulates object detection as a single-stage regression problem from image pixels to bounding boxes and class probabilities [1]. This design makes YOLO suitable for applications where inference speed is as important as detection accuracy. Later YOLO versions improved feature extraction, multi-scale prediction, training stability, and deployment flexibility. YOLOv8 continues this direction with a compact model family and an anchor-free detection design, making YOLOv8n a practical choice for experiments that require repeated training and local runtime evaluation [2], [3].</p>
+      <p>Although modern object detectors are strong under clean validation conditions, their performance can decrease when test images contain visual degradations that differ from the training distribution. Noise, blur, low illumination, weak contrast, and color distortion can damage edge information, reduce local texture quality, and change the visual evidence used by the detector. This problem is especially important for small or visually simple objects because their class and localization cues may depend heavily on boundary clarity and color consistency. Previous robustness-oriented studies show that YOLO-based detectors can be sensitive to corrupted inputs, particularly when the degradation changes the low-level image statistics seen by the model during training [4]. Therefore, evaluating object detection only on clean images may overestimate real-world reliability.</p>
+      <p>Image preprocessing is a common strategy for reducing the effect of poor visual conditions before detection. Contrast-limited adaptive histogram equalization is widely used to improve local contrast while limiting the noise amplification problem associated with ordinary adaptive histogram equalization [5], [6]. Denoising methods aim to suppress high-frequency noise and recover cleaner local structures, while sharpening emphasizes object boundaries and gamma correction adjusts image brightness. These operations can improve the visibility of degraded images, but they are not always beneficial for object detection. A preprocessing operation that improves human visual appearance may still distort detector-relevant features, shift color distributions, or introduce artifacts. For this reason, preprocessing should be evaluated through downstream detection metrics such as precision, recall, mAP50, and mAP50-95 rather than through visual quality alone.</p>
+      <p>A key limitation of fixed preprocessing is that the same transform is applied to all images regardless of their condition. However, different images require different corrections. A dark image may benefit from gamma correction, a low-contrast image may benefit from CLAHE, a noisy image may benefit from denoising, and a clean image may perform best without any transformation. This motivates adaptive preprocessing, where image condition features are measured before detection and used to select a suitable preprocessing branch. Such a design is more flexible than fixed preprocessing because it allows clean images to remain unchanged while routing degraded images through targeted enhancement operations. In this study, this idea is represented by both a transparent rule-based controller and a lightweight learning-based controller.</p>
+      <p>Training-time augmentation is another important approach for improving robustness. Methods such as mixup and CutMix regularize neural networks by exposing them to synthetic combinations of training samples, helping the model generalize beyond the exact training distribution [7], [8]. In object detection workflows, photometric and geometric augmentation can make the detector less dependent on a narrow set of lighting, scale, and spatial conditions. However, augmentation does not directly modify the input at inference time, so it has a different accuracy-runtime trade-off from preprocessing. It may improve robustness without adding inference overhead, whereas adaptive preprocessing can respond to each input image but increases pipeline complexity and runtime cost.</p>
+      <p>Recent low-light and degraded-image detection studies also show that enhancement and detection should be considered together rather than as independent tasks. Some approaches improve the image before detection, while others modify the detection network itself to become more robust under difficult illumination or corruption [9], [10]. These studies support the view that robustness is not only a detector architecture problem but also a data-quality and deployment problem. However, adding enhancement modules or adaptive preprocessing can increase computational cost, which is critical for real-time systems. Therefore, a complete evaluation should report not only mAP but also runtime feasibility.</p>
+      <p>Based on these observations, the present study compares raw YOLOv8n, fixed preprocessing branches, strong augmentation, rule-based adaptive preprocessing, and learning-based adaptive preprocessing under the same experimental framework. This comparison is necessary because each strategy represents a different trade-off. Raw YOLO provides the simplest and fastest baseline. Fixed preprocessing tests whether one global enhancement method is sufficient. Augmentation tests whether robustness can be learned during training without inference-time cost. Adaptive preprocessing tests whether image-specific branch selection can improve detection under varied visual degradations. By evaluating accuracy, robustness, image quality, error behavior, and runtime together, this study positions adaptive preprocessing as both a detection-performance problem and a deployment-feasibility problem.</p>
+
+      <h1>Methodology</h1>
+      <p>The proposed method uses image-specific preprocessing before YOLOv8 detection. The pipeline begins with dataset preparation and image condition analysis, then generates fixed and adaptive preprocessing variants, trains YOLOv8n detectors, evaluates robustness, and exports report-ready figures and tables. This organization keeps preprocessing, detector training, adaptive routing, and evaluation separated so that the effect of each stage can be inspected consistently.</p>
+      <p>The implemented workflow contains the full experimental chain rather than only a detector training script. It starts with local dataset placement, split inspection, visual sample verification, and extraction of image condition features. It then creates preprocessing functions, visualizes their effect, builds preprocessed dataset copies, trains raw and fixed-branch YOLOv8n models, trains the augmentation baseline, applies rule-based and learning-based adaptive routing, and finally performs robustness, error, image quality, runtime, and qualitative analyses. This end-to-end structure makes each reported number traceable to a saved dataset copy, model output, or analysis table.</p>
+
+      <figure class="wide">
+        <img src="../results/report_ready/figures/fig_1_proposed_pipeline.png" alt="Proposed adaptive preprocessing and YOLOv8 detection pipeline">
+        <figcaption>Proposed adaptive preprocessing and YOLOv8 detection pipeline. The image is first represented by condition features, then either kept raw or routed through a preprocessing branch before detection and metric export.</figcaption>
+      </figure>
+
+      <h2>Image Condition Features</h2>
+      <p>Each image is represented by a compact set of condition features: mean brightness, contrast standard deviation, Laplacian blur variance, noise estimate, mean saturation, mean sharpness, and annotation count. These features describe whether an image is dark, low contrast, noisy, blurred, visually sharp, or object-dense. The same feature set is reused by the rule-based adaptive controller, the learning-based controller, robustness-time branch selection, and runtime analysis.</p>
+      <p>The brightness and contrast features capture global exposure and intensity spread. The Laplacian variance and Sobel-based sharpness values summarize edge strength and blur. The noise estimate is computed from the difference between the grayscale image and a local mean estimate. Together, these measurements provide a low-cost description of image condition without running the detector first.</p>
+      <p>Using image-level features before detection has two practical advantages. First, branch selection can be performed without accessing YOLO predictions, so the controller remains independent of the detector output. Second, the same feature table can be reused consistently across fixed-branch analysis, adaptive routing, robustness-time selection, and runtime profiling. This reduces the risk that a performance difference comes from a hidden change in the evaluation path.</p>
+      <table class="tight mini">
+        <caption>Image condition features used for adaptive routing</caption>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Primary role</th>
+            <th>Routing relevance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Brightness</td><td>Exposure level</td><td>Gamma / low-light cues</td></tr>
+          <tr><td>Contrast</td><td>Intensity spread</td><td>CLAHE cues</td></tr>
+          <tr><td>Laplacian variance</td><td>Blur estimate</td><td>Sharpening cues</td></tr>
+          <tr><td>Noise estimate</td><td>Fine variation</td><td>Denoising cues</td></tr>
+          <tr><td>Saturation</td><td>Color strength</td><td>Color-condition support</td></tr>
+          <tr><td>Sharpness</td><td>Edge magnitude</td><td>Blur/edge support</td></tr>
+          <tr><td>Annotation count</td><td>Object density</td><td>Learning-controller context</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Preprocessing Branches</h2>
+      <p>The preprocessing module contains raw input preservation, CLAHE, Gaussian denoising, median denoising, bilateral filtering, gamma correction, sharpening, and low-light enhancement. The main experimental branches are raw, CLAHE, denoise, sharpen, and gamma. In all preprocessing datasets, only image pixels are transformed; the YOLO label files remain unchanged because object classes and bounding box geometry do not change.</p>
+      <table class="tight">
+        <caption>Preprocessing branches used by the pipeline</caption>
+        <thead>
+          <tr>
+            <th>Branch</th>
+            <th>Purpose</th>
+            <th>Implementation idea</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw</td><td>Preserve image</td><td>No visual transform</td></tr>
+          <tr><td>CLAHE</td><td>Improve local contrast</td><td>LAB luminance CLAHE</td></tr>
+          <tr><td>Denoise</td><td>Reduce fine noise</td><td>Gaussian smoothing</td></tr>
+          <tr><td>Sharpen</td><td>Emphasize edges</td><td>Unsharp masking</td></tr>
+          <tr><td>Gamma</td><td>Adjust exposure</td><td>Lookup-table correction</td></tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="../results/report_ready/figures/fig_3_preprocessing_comparison.png" alt="Visual comparison of preprocessing branches">
+        <figcaption>Visual comparison of representative preprocessing branches applied to the same sample image.</figcaption>
+      </figure>
+
+      <h2>Fixed and Adaptive Strategies</h2>
+      <p>The fixed preprocessing baselines apply one transform to every image in the dataset. Separate dataset copies are created for CLAHE, denoise, sharpen, and gamma, and each dataset is used to train a separate YOLOv8n model. This provides a direct comparison between raw detection and globally applied image enhancement.</p>
+      <p>The rule-based adaptive strategy selects a branch from measured image condition features. Dark images are routed to gamma correction, low-contrast images to CLAHE, noisy images to denoising, and low-Laplacian images to sharpening. Images that do not satisfy a degradation rule remain raw. This makes the controller transparent and easy to audit.</p>
+      <table class="tight">
+        <caption>Rule-based adaptive branch selection</caption>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th class="center">Selected branch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>brightness_mean &lt; 80.0</td><td class="center">gamma</td></tr>
+          <tr><td>contrast_std &lt; 20.0</td><td class="center">clahe</td></tr>
+          <tr><td>noise_estimate &gt; 2.85</td><td class="center">denoise</td></tr>
+          <tr><td>blur_laplacian_var &lt; 150.0</td><td class="center">sharpen</td></tr>
+          <tr><td>otherwise</td><td class="center">raw</td></tr>
+        </tbody>
+      </table>
+      <p>Across the 320-image dataset, the rule-based controller selects raw for 156 images, sharpen for 64 images, denoise for 37 images, CLAHE for 34 images, and gamma for 29 images. This distribution is important because it shows that the adaptive pipeline does not force preprocessing onto every image; nearly half of the images remain unchanged.</p>
+      <p>The learning-based adaptive strategy replaces manual thresholds with a lightweight softmax controller. Candidate branch labels are generated from validation-image predictions by selecting the branch with the best detection-oriented score. The controller then maps image condition features to one of five branches. Its recorded validation training-set accuracy is 0.6042, so it is treated as a proof-of-concept routing model rather than a fully optimized learned controller.</p>
+      <table class="tight mini">
+        <caption>Learning-controller feature importance summary</caption>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="num">Importance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>brightness_mean</td><td class="num">1.0217</td></tr>
+          <tr><td>contrast_std</td><td class="num">0.9223</td></tr>
+          <tr><td>annotation_count</td><td class="num">0.8749</td></tr>
+          <tr><td>sharpness_mean</td><td class="num">0.8165</td></tr>
+          <tr><td>blur_laplacian_var</td><td class="num">0.5382</td></tr>
+          <tr><td>noise_estimate</td><td class="num">0.5023</td></tr>
+          <tr><td>saturation_mean</td><td class="num">0.3359</td></tr>
+        </tbody>
+      </table>
+      <p>The importance summary shows that the learned controller relies most heavily on brightness, contrast, and object-density information. This is reasonable because several preprocessing branches directly target exposure or contrast changes, while crowded images can make branch selection more sensitive to localization errors. However, the controller is trained from limited validation-derived labels, so these importance values are used as diagnostic evidence rather than as a claim of a mature routing policy.</p>
+
+      <h1>Dataset and Experimental Setup</h1>
+      <p>The experiments use a YOLO-format dataset rooted at <code>data/raw</code>. The dataset contains image and label folders for training, validation, and testing. It includes 320 images, 1,723 annotations, and 10 classes corresponding to colored geometric shapes and a reference point class. The split contains 240 training images, 48 validation images, and 32 test images.</p>
+
+      <table class="tight">
+        <caption>Dataset statistics used in the experiments</caption>
+        <thead>
+          <tr>
+            <th>Split</th>
+            <th class="num">Images</th>
+            <th class="num">Annotations</th>
+            <th class="num">Avg. ann./img</th>
+            <th class="num">Res.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Train</td><td class="num">240</td><td class="num">1292</td><td class="num">5.38</td><td class="num">4</td></tr>
+          <tr><td>Valid</td><td class="num">48</td><td class="num">262</td><td class="num">5.46</td><td class="num">4</td></tr>
+          <tr><td>Test</td><td class="num">32</td><td class="num">169</td><td class="num">5.28</td><td class="num">4</td></tr>
+          <tr><td>Total</td><td class="num">320</td><td class="num">1723</td><td class="num">5.38</td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+
+      <p>The classes are blue circle, blue rectangle, blue square, green circle, green rectangle, green square, red circle, red rectangle, red square, and reference point. The reference point class is dominant with 700 annotations, while several rectangle classes have lower counts. This class imbalance is relevant when interpreting class-level errors and confusion patterns later in the report.</p>
+      <figure class="compact">
+        <img src="../results/report_ready/figures/fig_2_dataset_samples.png" alt="Representative annotated dataset samples">
+        <figcaption>Representative annotated samples from the prepared YOLO-format dataset.</figcaption>
+      </figure>
+      <p>The sample visualization confirms that the dataset contains small colored geometric targets with repeated object instances. This type of scene is sensitive to blur, noise, and contrast loss because object boundaries and color cues are important for localization. The reference point class appears frequently, so aggregate metrics should be interpreted together with class distribution and error summaries rather than only as a single mAP value.</p>
+      <figure class="compact">
+        <img src="../results/report_ready/figures/fig_4_class_distribution.png" alt="Class distribution in the dataset">
+        <figcaption>Class distribution across the full dataset. The reference point class has the largest annotation count.</figcaption>
+      </figure>
+
+      <h2>Training Configuration</h2>
+      <p>All detector experiments use YOLOv8n with image size 640, batch size 16, 50 epochs, and seed 42. A common configuration is used so that differences in performance can be attributed primarily to preprocessing strategy and adaptive routing rather than detector architecture or training schedule. CUDA device 0 is the expected training device in the local workflow.</p>
+      <table class="tight">
+        <caption>Common training configuration</caption>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th class="center">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Detector</td><td class="center">YOLOv8n</td></tr>
+          <tr><td>Image size</td><td class="center">640</td></tr>
+          <tr><td>Batch size</td><td class="center">16</td></tr>
+          <tr><td>Epochs</td><td class="center">50</td></tr>
+          <tr><td>Seed</td><td class="center">42</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Compared Methods</h2>
+      <p>The evaluation compares eight methods: raw YOLO, YOLO with CLAHE, YOLO with denoising, YOLO with sharpening, YOLO with gamma correction, YOLO with strong augmentation, YOLO with rule-based adaptive preprocessing, and YOLO with learning-based adaptive preprocessing. The strong augmentation baseline uses photometric changes, geometric transforms, mosaic, mixup, and cutmix during training. This baseline is important because it tests whether training-time robustness can replace inference-time preprocessing.</p>
+      <table class="tight mini">
+        <caption>Compared detection methods</caption>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Dataset / routing</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw</td><td>data/raw</td><td>No preprocessing baseline</td></tr>
+          <tr><td>CLAHE</td><td>data/clahe</td><td>Fixed contrast enhancement</td></tr>
+          <tr><td>Denoise</td><td>data/denoise</td><td>Fixed Gaussian smoothing</td></tr>
+          <tr><td>Sharpen</td><td>data/sharpen</td><td>Fixed edge enhancement</td></tr>
+          <tr><td>Gamma</td><td>data/gamma</td><td>Fixed exposure adjustment</td></tr>
+          <tr><td>Aug.</td><td>data/raw</td><td>Training-time robustness baseline</td></tr>
+          <tr><td>Rule adapt.</td><td>feature thresholds</td><td>Transparent per-image routing</td></tr>
+          <tr><td>Learn adapt.</td><td>softmax controller</td><td>Learned per-image routing</td></tr>
+        </tbody>
+      </table>
+      <p>The augmentation baseline uses stronger photometric and geometric augmentation during training, including HSV variation, translation, scaling, shear, perspective change, mosaic, mixup, and cutmix. It does not add inference-time preprocessing cost, so it is a useful deployment-oriented comparison against adaptive preprocessing. If augmentation alone achieved the best robustness and runtime together, the adaptive pipeline would be less compelling.</p>
+
+      <h2>Evaluation Protocol</h2>
+      <p>The main detection metrics are precision, recall, mAP50, mAP50-95, and inference time. Robustness is tested under clean, Gaussian noise, blur, low contrast, low light, color shift, and combined degradation conditions. Additional analyses include runtime breakdown, error analysis at IoU 0.50, PSNR/SSIM between raw and preprocessed images, and qualitative detection visualization. This evaluation design keeps accuracy, robustness, visual quality, and deployment feasibility visible at the same time.</p>
+      <p>Robustness testing is reported separately from the clean validation table because a method can be strong on clean images while still failing under a specific degradation. For this reason, the final comparison includes both the average mAP50-95 over degradation conditions and the condition-level scores. Runtime is also treated as a first-class metric: a method is only considered real-time in this study if its measured pipeline FPS is at least 30.</p>
+
+      <h1>Results</h1>
+      <h2>Main Detection Performance</h2>
+      <p>The main validation results show that YOLOv8n already performs strongly on the prepared dataset. Raw YOLO reaches 0.9487 mAP50-95, while fixed denoising reaches 0.9506 and rule-based adaptive preprocessing reaches 0.9508. The absolute difference between the best adaptive method and the raw baseline is therefore small, but the result is consistent with the idea that selective preprocessing can improve downstream detection when the selected branch matches the visual condition of the image.</p>
+      <table class="tight">
+        <caption>Main YOLOv8n validation results</caption>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th class="num">P</th>
+            <th class="num">R</th>
+            <th class="num">mAP50</th>
+            <th class="num">mAP50-95</th>
+            <th class="num">Inf. ms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw</td><td class="num">0.993</td><td class="num">0.989</td><td class="num">0.991</td><td class="num">0.949</td><td class="num">30.16</td></tr>
+          <tr><td>CLAHE</td><td class="num">0.983</td><td class="num">0.987</td><td class="num">0.991</td><td class="num">0.946</td><td class="num">18.06</td></tr>
+          <tr><td>Denoise</td><td class="num">0.986</td><td class="num">0.980</td><td class="num">0.993</td><td class="num">0.951</td><td class="num">24.45</td></tr>
+          <tr><td>Sharpen</td><td class="num">0.978</td><td class="num">0.990</td><td class="num">0.991</td><td class="num">0.945</td><td class="num">42.22</td></tr>
+          <tr><td>Gamma</td><td class="num">0.987</td><td class="num">0.993</td><td class="num">0.993</td><td class="num">0.949</td><td class="num">21.66</td></tr>
+          <tr><td>Aug.</td><td class="num">0.982</td><td class="num">0.976</td><td class="num">0.990</td><td class="num">0.883</td><td class="num">20.35</td></tr>
+          <tr><td>Rule adapt.</td><td class="num">0.986</td><td class="num">0.978</td><td class="num">0.994</td><td class="num">0.951</td><td class="num">17.56</td></tr>
+          <tr><td>Learn adapt.</td><td class="num">0.983</td><td class="num">0.990</td><td class="num">0.991</td><td class="num">0.947</td><td class="num">23.04</td></tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="../results/report_ready/figures/fig_5_map_comparison.png" alt="mAP comparison across preprocessing methods">
+        <figcaption>mAP comparison across raw YOLO, fixed preprocessing, augmentation, and adaptive preprocessing methods.</figcaption>
+      </figure>
+
+      <p>Rule-based adaptive preprocessing gives the best mAP50 and mAP50-95 in the validation comparison. YOLO with gamma correction gives the highest recall, but it does not give the best mAP50-95. The strong augmentation baseline preserves high mAP50 but drops substantially in mAP50-95, suggesting weaker localization at stricter IoU thresholds.</p>
+
+      <h2>Robustness under Degradation</h2>
+      <p>The robustness results provide a more detailed view than the clean validation comparison. Fixed denoising gives the highest mean mAP50-95 across the seven degradation conditions, reaching 0.9292. Rule-based adaptive preprocessing is close at 0.9264, raw YOLO reaches 0.9259, and learning-based adaptive preprocessing reaches 0.9251. These close values show that degradation-specific behavior is more important than one overall ranking.</p>
+      <table class="tight">
+        <caption>mAP50-95 under visual degradation</caption>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th class="num">Raw</th>
+            <th class="num">Denoise</th>
+            <th class="num">Aug.</th>
+            <th class="num">Rule</th>
+            <th class="num">Learn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Clean</td><td class="num">0.953</td><td class="num">0.955</td><td class="num">0.900</td><td class="num">0.955</td><td class="num">0.962</td></tr>
+          <tr><td>Noise</td><td class="num">0.906</td><td class="num">0.926</td><td class="num">0.876</td><td class="num">0.937</td><td class="num">0.923</td></tr>
+          <tr><td>Blur</td><td class="num">0.942</td><td class="num">0.936</td><td class="num">0.909</td><td class="num">0.944</td><td class="num">0.939</td></tr>
+          <tr><td>Low contrast</td><td class="num">0.954</td><td class="num">0.950</td><td class="num">0.907</td><td class="num">0.949</td><td class="num">0.954</td></tr>
+          <tr><td>Low light</td><td class="num">0.958</td><td class="num">0.954</td><td class="num">0.903</td><td class="num">0.951</td><td class="num">0.956</td></tr>
+          <tr><td>Color shift</td><td class="num">0.901</td><td class="num">0.884</td><td class="num">0.794</td><td class="num">0.862</td><td class="num">0.847</td></tr>
+          <tr><td>Combined</td><td class="num">0.867</td><td class="num">0.900</td><td class="num">0.840</td><td class="num">0.887</td><td class="num">0.896</td></tr>
+          <tr><td><strong>Mean</strong></td><td class="num"><strong>0.926</strong></td><td class="num"><strong>0.929</strong></td><td class="num"><strong>0.875</strong></td><td class="num"><strong>0.926</strong></td><td class="num"><strong>0.925</strong></td></tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="../results/report_ready/figures/fig_6_robustness_under_degradation.png" alt="Robustness comparison under degradation conditions">
+        <figcaption>Robustness comparison under clean and degraded test conditions.</figcaption>
+      </figure>
+
+      <p>Rule-based adaptive preprocessing is strongest under Gaussian noise and blur, while fixed denoising is strongest under combined degradation. Color shift is the most difficult condition for all preprocessing-based methods. Raw YOLO remains best under color shift, which indicates that the current branch set is better suited for brightness, contrast, noise, and blur than for color distribution changes.</p>
+
+      <h2>Runtime Feasibility</h2>
+      <p>Runtime analysis changes the practical interpretation of the accuracy results. Raw YOLO and the augmentation baseline satisfy the 30 FPS target, with 44.34 FPS and 49.02 FPS respectively. The adaptive methods are much slower because they include feature computation, controller decision, preprocessing, and detection. In the current implementation, rule-based adaptive preprocessing reaches 8.25 FPS and learning-based adaptive preprocessing reaches 10.16 FPS.</p>
+      <table class="tight">
+        <caption>Runtime comparison on the local test set</caption>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th class="num">Ctrl.</th>
+            <th class="num">Prep.</th>
+            <th class="num">Det.</th>
+            <th class="num">Total</th>
+            <th class="num">FPS</th>
+            <th class="center">30 FPS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">22.56</td><td class="num">22.56</td><td class="num">44.34</td><td class="center">Yes</td></tr>
+          <tr><td>CLAHE</td><td class="num">0.00</td><td class="num">240.37</td><td class="num">29.11</td><td class="num">269.48</td><td class="num">3.71</td><td class="center">No</td></tr>
+          <tr><td>Denoise</td><td class="num">0.00</td><td class="num">45.11</td><td class="num">22.91</td><td class="num">68.01</td><td class="num">14.70</td><td class="center">No</td></tr>
+          <tr><td>Sharpen</td><td class="num">0.00</td><td class="num">61.02</td><td class="num">26.41</td><td class="num">87.43</td><td class="num">11.44</td><td class="center">No</td></tr>
+          <tr><td>Gamma</td><td class="num">0.00</td><td class="num">16.29</td><td class="num">26.09</td><td class="num">42.38</td><td class="num">23.59</td><td class="center">No</td></tr>
+          <tr><td>Aug.</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">20.40</td><td class="num">20.40</td><td class="num">49.02</td><td class="center">Yes</td></tr>
+          <tr><td>Rule adapt.</td><td class="num">17.88</td><td class="num">80.08</td><td class="num">23.27</td><td class="num">121.23</td><td class="num">8.25</td><td class="center">No</td></tr>
+          <tr><td>Learn adapt.</td><td class="num">19.78</td><td class="num">55.54</td><td class="num">23.06</td><td class="num">98.38</td><td class="num">10.16</td><td class="center">No</td></tr>
+        </tbody>
+      </table>
+      <p>The detector stage itself remains close to 20-26 ms for most methods, while the large differences come from preprocessing and controller overhead. CLAHE is the slowest fixed branch in this implementation, and gamma is the fastest preprocessing branch, but even gamma remains below the 30 FPS target. This distinction is important because it shows that the YOLOv8n detector is not the main bottleneck; the adaptive wrapper must be optimized before deployment.</p>
+
+      <h2>Error and Image Quality Analysis</h2>
+      <p>Error analysis shows that all methods have low absolute error counts on the test set. Raw YOLO produces 168 true positives, 3 false positives, and 1 false negative at IoU 0.50. Denoising, augmentation, and rule-based adaptive preprocessing reduce false positives from 3 to 2 compared with raw YOLO. Gamma correction removes the single false negative, but increases false positives to 4.</p>
+      <table class="tight mini">
+        <caption>Compact error analysis at IoU 0.50</caption>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th class="num">TP</th>
+            <th class="num">FP</th>
+            <th class="num">FN</th>
+            <th class="num">Prec.</th>
+            <th class="num">Recall</th>
+            <th class="num">Class err.</th>
+            <th class="num">Small err.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw</td><td class="num">168</td><td class="num">3</td><td class="num">1</td><td class="num">0.982</td><td class="num">0.994</td><td class="num">3</td><td class="num">1</td></tr>
+          <tr><td>CLAHE</td><td class="num">168</td><td class="num">3</td><td class="num">1</td><td class="num">0.982</td><td class="num">0.994</td><td class="num">3</td><td class="num">1</td></tr>
+          <tr><td>Denoise</td><td class="num">168</td><td class="num">2</td><td class="num">1</td><td class="num">0.988</td><td class="num">0.994</td><td class="num">2</td><td class="num">0</td></tr>
+          <tr><td>Sharpen</td><td class="num">168</td><td class="num">2</td><td class="num">1</td><td class="num">0.988</td><td class="num">0.994</td><td class="num">2</td><td class="num">1</td></tr>
+          <tr><td>Gamma</td><td class="num">169</td><td class="num">4</td><td class="num">0</td><td class="num">0.977</td><td class="num">1.000</td><td class="num">4</td><td class="num">2</td></tr>
+          <tr><td>Aug.</td><td class="num">168</td><td class="num">2</td><td class="num">1</td><td class="num">0.988</td><td class="num">0.994</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Rule adapt.</td><td class="num">168</td><td class="num">2</td><td class="num">1</td><td class="num">0.988</td><td class="num">0.994</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Learn adapt.</td><td class="num">168</td><td class="num">3</td><td class="num">1</td><td class="num">0.982</td><td class="num">0.994</td><td class="num">3</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p>Rule-based adaptive preprocessing has one class-confusion count and no small-object errors in this summary, matching the motivation for selective enhancement. However, the small absolute number of errors also means that error-count differences should be interpreted carefully. A larger and more difficult test set would be needed to separate the methods more strongly.</p>
+      <table class="tight mini">
+        <caption>PSNR/SSIM and detection summary</caption>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th class="num">Identity</th>
+            <th class="num">PSNR</th>
+            <th class="num">SSIM</th>
+            <th class="num">Mean conf.</th>
+            <th class="num">mAP50-95</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>CLAHE</td><td class="num">0</td><td class="num">25.87</td><td class="num">0.9178</td><td class="num">0.9589</td><td class="num">0.9462</td></tr>
+          <tr><td>Denoise</td><td class="num">0</td><td class="num">42.16</td><td class="num">0.9871</td><td class="num">0.9544</td><td class="num">0.9506</td></tr>
+          <tr><td>Sharpen</td><td class="num">0</td><td class="num">41.86</td><td class="num">0.9876</td><td class="num">0.9676</td><td class="num">0.9450</td></tr>
+          <tr><td>Gamma</td><td class="num">0</td><td class="num">21.20</td><td class="num">0.9670</td><td class="num">0.9394</td><td class="num">0.9491</td></tr>
+          <tr><td>Rule adapt.</td><td class="num">15</td><td class="num">39.22</td><td class="num">0.9761</td><td class="num">0.9561</td><td class="num">0.9508</td></tr>
+          <tr><td>Learn adapt.</td><td class="num">14</td><td class="num">35.84</td><td class="num">0.9802</td><td class="num">0.9574</td><td class="num">0.9468</td></tr>
+        </tbody>
+      </table>
+      <p>PSNR/SSIM analysis shows that image similarity is useful but secondary. Denoising and sharpening preserve high SSIM values, but the best detection score does not follow SSIM alone. Rule-based adaptive preprocessing leaves 15 of 32 test images unchanged, and learning-based adaptive preprocessing leaves 14 unchanged, which supports the goal of preserving clean images while routing selected difficult images through enhancement branches.</p>
+
+      <figure class="wide compact">
+        <img src="../results/report_ready/figures/fig_8_error_analysis_examples.png" alt="Representative error analysis examples">
+        <figcaption>Representative false positive and false negative examples from the error analysis.</figcaption>
+      </figure>
+
+      <figure class="wide">
+        <img src="../results/report_ready/figures/fig_7_qualitative_detection_results.png" alt="Qualitative detection comparison">
+        <figcaption>Qualitative detection comparison between ground truth, raw YOLO, fixed preprocessing, rule-based adaptive preprocessing, and learning-based adaptive preprocessing.</figcaption>
+      </figure>
+
+      <h1>Discussion</h1>
+      <p>The results show that adaptive preprocessing can improve or match detection performance, but the improvement is modest because the raw YOLOv8n baseline is already strong. Rule-based adaptive preprocessing achieves the best validation mAP50-95, but fixed denoising is almost identical and raw YOLO is only slightly behind. This means the result should be interpreted as a slight gain from selective preprocessing rather than as a large improvement over the baseline detector.</p>
+      <p>The robustness evaluation is more informative than the clean validation result because it reveals which degradation types benefit from preprocessing. Fixed denoising gives the best average mAP50-95 across the degradation conditions, which indicates that noise and combined corruption are important failure modes. Rule-based adaptive preprocessing performs well under Gaussian noise and blur, supporting the value of routing based on image condition. However, color shift remains difficult and is not solved by the current branch set.</p>
+      <p>Runtime is the main deployment limitation. Raw YOLO and the augmentation baseline meet the 30 FPS target, while both adaptive methods run far below real-time speed. The additional time comes from feature computation, controller decision, and image preprocessing rather than from YOLO detection alone. Therefore, the current adaptive pipeline is best interpreted as an accuracy and robustness study, not as a deployment-ready real-time implementation.</p>
+      <p>The learning-based controller also needs more data and stronger branch labels. Its labels are derived from a validation split of only 48 images, and the recorded controller accuracy is 0.6042. This is enough to demonstrate the concept of learned routing, but not enough to claim a fully reliable controller. A larger validation set, object-level branch scoring, and detection-loss-aware routing could make the learned approach more competitive.</p>
+      <p>Finally, the PSNR/SSIM analysis confirms that visual similarity does not fully explain detection behavior. A method can preserve image structure well without producing the best mAP, and a stronger detection score can come from a transform that changes the image more. For this reason, preprocessing should be evaluated with detection metrics, robustness metrics, and runtime together rather than with image quality metrics alone.</p>
+      <p>The most useful interpretation is therefore conditional rather than absolute. If the objective is clean validation accuracy, the raw detector is already strong and the adaptive gain is small. If the objective is robustness under noise or blur, selective routing becomes more attractive. If the objective is real-time deployment, the current adaptive implementation is not yet acceptable. These three views are all necessary because an image enhancement method can look successful under one metric and impractical under another.</p>
+      <p>The main limitation of the current branch set is that it focuses on exposure, contrast, blur, and noise. This explains why color shift is the hardest degradation condition. Color shift changes the relationship between object color and learned class evidence, but the available branches do not explicitly normalize white balance or color distribution. A future adaptive system should include color-specific correction branches and a routing feature that directly measures channel imbalance or hue shift.</p>
+
+      <h1>Conclusion and Future Work</h1>
+      <p>This project implemented and evaluated a complete adaptive preprocessing pipeline for YOLOv8 object detection. The pipeline includes dataset inspection, image condition analysis, fixed preprocessing, rule-based adaptive routing, learning-based adaptive routing, YOLOv8n training, robustness testing, error analysis, image quality analysis, runtime measurement, and report-ready output generation. The rule-based adaptive method achieved the highest validation mAP50-95 at 0.9508, while fixed denoising achieved the best average robustness mAP50-95 at 0.9292 across degradation conditions.</p>
+      <p>The results show that adaptive preprocessing can slightly improve or match detection performance, especially when degradation type and preprocessing branch are aligned. However, the current adaptive methods do not satisfy the 30 FPS real-time target because controller and preprocessing overhead dominate runtime. Therefore, the main conclusion is that adaptive preprocessing is promising for robustness-oriented analysis, but optimization is required before practical deployment.</p>
+      <p>Future work should expand the dataset, improve branch labels for the learned controller, add color-shift-specific preprocessing branches, and accelerate preprocessing through optimized or GPU-based implementations. A larger and more diverse dataset would also make it possible to evaluate whether learning-based routing can outperform transparent rule-based routing.</p>
+
+      <h1>References</h1>
+      <div class="references">
+        <p>[1] J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, &ldquo;You Only Look Once: Unified, Real-Time Object Detection,&rdquo; in <em>Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)</em>, Las Vegas, NV, USA, 2016, pp. 779&ndash;788.</p>
+        <p>[2] M. Yaseen, &ldquo;What is YOLOv8: An In-Depth Exploration of the Internal Features of the Next-Generation Object Detector,&rdquo; <em>arXiv preprint arXiv:2408.15857</em>, 2024.</p>
+        <p>[3] Ultralytics, &ldquo;YOLOv8,&rdquo; <em>Ultralytics Documentation</em>, 2023. [Online]. Available: Ultralytics Docs. Accessed: Jun. 2, 2026.</p>
+        <p>[4] H. Bakır, &ldquo;Evaluating the Robustness of YOLO Object Detection Algorithm to Noisy Images,&rdquo; <em>Journal of Scientific Reports-A</em>, 2023.</p>
+        <p>[5] S. M. Pizer, R. E. Johnston, J. P. Ericksen, B. C. Yankaskas, and K. E. Muller, &ldquo;Contrast-Limited Adaptive Histogram Equalization: Speed and Effectiveness,&rdquo; in <em>Proc. First Conference on Visualization in Biomedical Computing</em>, Atlanta, GA, USA, 1990, pp. 337&ndash;345.</p>
+        <p>[6] K. Zuiderveld, &ldquo;Contrast Limited Adaptive Histogram Equalization,&rdquo; in <em>Graphics Gems IV</em>, P. S. Heckbert, Ed. San Diego, CA, USA: Academic Press, 1994, pp. 474&ndash;485.</p>
+        <p>[7] H. Zhang, M. Cissé, Y. N. Dauphin, and D. Lopez-Paz, &ldquo;mixup: Beyond Empirical Risk Minimization,&rdquo; in <em>Proc. International Conference on Learning Representations (ICLR)</em>, 2018.</p>
+        <p>[8] S. Yun, D. Han, S. J. Oh, S. Chun, J. Choe, and Y. Yoo, &ldquo;CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features,&rdquo; in <em>Proc. IEEE/CVF International Conference on Computer Vision (ICCV)</em>, Seoul, South Korea, 2019, pp. 6023&ndash;6032.</p>
+        <p>[9] D. Peng, Z. Zhang, F. Li, and W. Yang, &ldquo;A Novel Low Light Object Detection Method Based on the Improved YOLOv5,&rdquo; <em>Scientific Reports</em>, vol. 14, 2024.</p>
+        <p>[10] Z. Han, J. Li, Y. Wang, and X. Liu, &ldquo;3L-YOLO: A Lightweight Low-Light Object Detection Method Based on YOLOv8n,&rdquo; <em>Applied Sciences</em>, vol. 15, no. 1, 2024.</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>

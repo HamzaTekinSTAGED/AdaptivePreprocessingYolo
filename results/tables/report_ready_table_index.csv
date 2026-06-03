@@ -1,0 +1,6 @@
+table,caption,root_path,report_ready_path
+Table 1,Dataset statistics,results/tables/report_table_1_dataset_statistics.csv,results/report_ready/tables/table_1_dataset_statistics.csv
+Table 2,Experimental setup,results/tables/report_table_2_experimental_setup.csv,results/report_ready/tables/table_2_experimental_setup.csv
+Table 3,Main detection results,results/tables/report_table_3_main_detection_results.csv,results/report_ready/tables/table_3_main_detection_results.csv
+Table 4,Robustness test results,results/tables/report_table_4_robustness_test_results.csv,results/report_ready/tables/table_4_robustness_test_results.csv
+Table 5,Runtime comparison,results/tables/report_table_5_runtime_comparison.csv,results/report_ready/tables/table_5_runtime_comparison.csv

@@ -1,0 +1,13 @@
+true_class_id,true_class_name,predicted_class_id,predicted_class_name,count,is_confusion
+0,blue_circle,0,blue_circle,80,False
+1,blue_rectangle,1,blue_rectangle,65,False
+1,blue_rectangle,2,blue_square,13,True
+2,blue_square,2,blue_square,208,False
+3,green_circle,3,green_circle,80,False
+4,green_rectangle,4,green_rectangle,24,False
+5,green_square,5,green_square,80,False
+6,red_circle,6,red_circle,96,False
+7,red_rectangle,7,red_rectangle,40,False
+8,red_square,8,red_square,96,False
+9,reference_point,5,green_square,6,True
+9,reference_point,9,reference_point,576,False

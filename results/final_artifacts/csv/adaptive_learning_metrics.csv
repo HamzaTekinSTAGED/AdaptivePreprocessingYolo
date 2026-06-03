@@ -1,0 +1,2 @@
+method,model,dataset,precision,recall,mAP50,mAP50-95,inference_time_ms,imgsz,batch,epochs,device,run_dir,best_pt,last_pt
+YOLO + Learning-Based Adaptive,yolov8n.pt,adaptive_learning,0.9829795846526542,0.9896806724616655,0.991162369337979,0.9468082863380958,23.0395833326232,640,16,50,0,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive_learning\yolov8n_adaptive_learning_e50,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive_learning\best.pt,C:\flutter_egzersiz\AdaptivePreprocessingYolo\models\adaptive_learning\last.pt

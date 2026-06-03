@@ -1,0 +1,85 @@
+{
+  "tables": [
+    {
+      "table": "Table 1",
+      "caption": "Dataset statistics",
+      "root_path": "results/tables/report_table_1_dataset_statistics.csv",
+      "report_ready_path": "results/report_ready/tables/table_1_dataset_statistics.csv"
+    },
+    {
+      "table": "Table 2",
+      "caption": "Experimental setup",
+      "root_path": "results/tables/report_table_2_experimental_setup.csv",
+      "report_ready_path": "results/report_ready/tables/table_2_experimental_setup.csv"
+    },
+    {
+      "table": "Table 3",
+      "caption": "Main detection results",
+      "root_path": "results/tables/report_table_3_main_detection_results.csv",
+      "report_ready_path": "results/report_ready/tables/table_3_main_detection_results.csv"
+    },
+    {
+      "table": "Table 4",
+      "caption": "Robustness test results",
+      "root_path": "results/tables/report_table_4_robustness_test_results.csv",
+      "report_ready_path": "results/report_ready/tables/table_4_robustness_test_results.csv"
+    },
+    {
+      "table": "Table 5",
+      "caption": "Runtime comparison",
+      "root_path": "results/tables/report_table_5_runtime_comparison.csv",
+      "report_ready_path": "results/report_ready/tables/table_5_runtime_comparison.csv"
+    }
+  ],
+  "figures": [
+    {
+      "figure": "Fig. 1",
+      "caption": "Proposed pipeline",
+      "root_path": "results/figures/report_fig_1_proposed_pipeline.png",
+      "report_ready_path": "results/report_ready/figures/fig_1_proposed_pipeline.png"
+    },
+    {
+      "figure": "Fig. 2",
+      "caption": "Dataset samples",
+      "root_path": "results/figures/report_fig_2_dataset_samples.png",
+      "report_ready_path": "results/report_ready/figures/fig_2_dataset_samples.png"
+    },
+    {
+      "figure": "Fig. 3",
+      "caption": "Preprocessing comparison",
+      "root_path": "results/figures/report_fig_3_preprocessing_comparison.png",
+      "report_ready_path": "results/report_ready/figures/fig_3_preprocessing_comparison.png"
+    },
+    {
+      "figure": "Fig. 4",
+      "caption": "Class distribution",
+      "root_path": "results/figures/report_fig_4_class_distribution.png",
+      "report_ready_path": "results/report_ready/figures/fig_4_class_distribution.png"
+    },
+    {
+      "figure": "Fig. 5",
+      "caption": "mAP comparison",
+      "root_path": "results/figures/report_fig_5_map_comparison.png",
+      "report_ready_path": "results/report_ready/figures/fig_5_map_comparison.png"
+    },
+    {
+      "figure": "Fig. 6",
+      "caption": "Robustness under degradation",
+      "root_path": "results/figures/report_fig_6_robustness_under_degradation.png",
+      "report_ready_path": "results/report_ready/figures/fig_6_robustness_under_degradation.png"
+    },
+    {
+      "figure": "Fig. 7",
+      "caption": "Qualitative detection results",
+      "root_path": "results/figures/report_fig_7_qualitative_detection_results.png",
+      "report_ready_path": "results/report_ready/figures/fig_7_qualitative_detection_results.png"
+    },
+    {
+      "figure": "Fig. 8",
+      "caption": "Error analysis examples",
+      "root_path": "results/figures/report_fig_8_error_analysis_examples.png",
+      "report_ready_path": "results/report_ready/figures/fig_8_error_analysis_examples.png"
+    }
+  ],
+  "report_ready_dir": "results/report_ready"
+}
