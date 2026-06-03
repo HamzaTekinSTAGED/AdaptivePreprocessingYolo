@@ -108,9 +108,6 @@ The prepared dataset used in this project has:
 - 1,723 annotations
 - train/valid/test split: 240 / 48 / 32
 
-If you publish this repository, check the dataset license first. The local
-`data.yaml` currently comes from a private Roboflow workspace, so do not push the
-dataset publicly unless you have permission.
 
 ## Run the Pipeline
 
@@ -233,19 +230,6 @@ Runtime feasibility on the local test set:
 The adaptive approaches improve or match detection metrics, but the current
 preprocessing implementations are not real-time at 30 FPS.
 
-## GitHub Notes
-
-Before pushing to GitHub:
-
-- Do not publish private datasets unless you have permission.
-- Avoid committing large model weights directly unless the repository uses Git
-  LFS.
-- Consider excluding `venv/`, `data/`, `models/`, and large generated
-  `results/` folders from normal Git history if the repository is meant to be
-  lightweight.
-- Keep the small CSV tables and selected report-ready figures if the goal is to
-  share results without shipping the full dataset and model artifacts.
-
 ## Reproducibility
 
 The main deterministic settings are:
@@ -260,3 +244,6 @@ The main deterministic settings are:
 
 All generated artifacts are referenced from CSV or JSON manifests under
 `results/csv/`, `results/json/`, and `results/report_ready/`.
+
+## AI Dısclosure
+AI tools were used during the development of this project to improve workflow efficiency, support documentation, and structure the overall process.
